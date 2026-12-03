@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mobiads | Next-Gen CPA Network Terminal</title>
+    <meta name="description"
+        content="Mobiads // a global CPA performance network running real-time fraud detection, tracking and flexible payouts for advertisers and publishers." />
+    <meta name="theme-color" content="#050607" />
+
+    <link rel="icon" type="image/png" href="assets/img/favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+
+    <style>
+        :root {
+            --bg: #050607;
+            --panel: #0b0d10;
+            --line: rgba(0, 255, 170, 0.18);
+            --text: #d7fbe8;
+            --muted: #7c8c86;
+            --neon: #00ffa3;
+            --pink: #ff2fa0;
+            --amber: #ffd23f;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .mono { font-family: 'JetBrains Mono', monospace; }
+        a { text-decoration: none; }
+
+        .scanlines {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            background: repeating-linear-gradient(0deg, rgba(255,255,255,.015) 0px, rgba(255,255,255,.015) 1px, transparent 1px, transparent 3px);
+        }
+        .noise-grid {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+            background-size: 46px 46px;
+            opacity: .25;
+            mask-image: radial-gradient(ellipse 70% 50% at 50% 10%, #000 30%, transparent 85%);
+        }
+
+        .navbar {
+            background: rgba(5,6,7,.75);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--line);
+            padding: .9rem 0;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--neon) !important;
+            font-size: 1.25rem;
+            letter-spacing: 1px;
+        }
+        .navbar-brand .caret { color: var(--pink); }
+
+        .nav-link { color: var(--muted) !important; font-weight: 500; padding: .5rem 1rem !important; font-size: .92rem; }
+        .nav-link:hover, .nav-link.active { color: var(--neon) !important; }
+
+        .dropdown-menu { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; }
+        .dropdown-item { color: var(--muted); font-size: .9rem; }
+        .dropdown-item:hover { background: rgba(0,255,163,.08); color: var(--neon); }
+
+        .btn-neon {
+            background: var(--neon);
+            color: #04140d;
+            font-weight: 700;
+            border: none;
+            border-radius: 4px;
+            padding: .6rem 1.4rem;
+            box-shadow: 0 0 22px rgba(0,255,163,.35);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .88rem;
+        }
+        .btn-neon:hover { color: #04140d; box-shadow: 0 0 30px rgba(0,255,163,.6); }
+
+        .btn-ghost-neon {
+            border: 1px solid var(--line);
+            color: var(--text);
+            border-radius: 4px;
+            padding: .6rem 1.4rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .88rem;
+        }
+        .btn-ghost-neon:hover { border-color: var(--neon); color: var(--neon); }
+
+        .hero { padding: 170px 0 100px; }
+        .term-tag { color: var(--muted); font-size: .82rem; }
+        .term-tag .blink { color: var(--neon); animation: blink 1.1s steps(2) infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+            font-weight: 700;
+            line-height: 1.15;
+            margin: 1rem 0 1.1rem;
+        }
+        .hero h1 .neon-txt { color: var(--neon); text-shadow: 0 0 20px rgba(0,255,163,.45); }
+        .hero p.lead-t { color: var(--muted); max-width: 540px; font-size: 1.02rem; }
+
+        .term-window {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,.5);
+        }
+        .term-bar { display: flex; align-items: center; gap: 8px; padding: .7rem 1rem; border-bottom: 1px solid var(--line); background: #0a0c0d; }
+        .term-bar span { width: 10px; height: 10px; border-radius: 50%; }
+        .term-bar .r { background: #ff5f56; } .term-bar .y { background: #ffbd2e; } .term-bar .g { background: #27c93f; }
+        .term-body { padding: 1.4rem; font-family: 'JetBrains Mono', monospace; font-size: .84rem; line-height: 1.9; }
+        .term-body .pr { color: var(--neon); }
+        .term-body .cm { color: var(--muted); }
+        .term-body .ok { color: var(--amber); }
+
+        section { padding: 95px 0; position: relative; }
+        .tag-line { color: var(--pink); font-weight: 700; font-size: .78rem; letter-spacing: 3px; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; }
+        .sec-h { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 700; margin: .5rem 0 1rem; }
+        .sec-d { color: var(--muted); max-width: 720px; }
+
+        .bento { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 1.8rem; height: 100%; position: relative; transition: border-color .25s, transform .25s; }
+        .bento:hover { border-color: var(--neon); transform: translateY(-6px); }
+        .bento .idx { position: absolute; top: 1rem; right: 1.2rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: .75rem; }
+        .bento-icon { width: 46px; height: 46px; border-radius: 10px; background: rgba(0,255,163,.1); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--neon); font-size: 1.2rem; margin-bottom: 1.1rem; }
+        .bento h3 { font-size: 1.02rem; margin-bottom: .5rem; }
+        .bento p { color: var(--muted); font-size: .9rem; margin: 0; }
+
+        .divider-diag { height: 60px; background: var(--bg); position: relative; margin-top: -1px; }
+
+        .pub-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 2.6rem; }
+        .pub-panel p { color: var(--muted); }
+        .log-row { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: .82rem; padding: .55rem 0; border-bottom: 1px dashed var(--line); color: var(--muted); }
+        .log-row:last-child { border-bottom: none; }
+        .log-row .ok-tag { color: var(--neon); }
+
+        .timeline-item { display: flex; gap: 1.2rem; padding-bottom: 2rem; position: relative; }
+        .timeline-item::before { content: ""; position: absolute; left: 22px; top: 50px; bottom: -4px; width: 1px; background: var(--line); }
+        .timeline-item:last-child::before { display: none; }
+        .timeline-dot { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--neon); display: flex; align-items: center; justify-content: center; color: var(--neon); flex-shrink: 0; background: rgba(0,255,163,.06); }
+        .timeline-item h3 { font-size: 1rem; margin-bottom: .3rem; }
+        .timeline-item p { color: var(--muted); font-size: .9rem; margin: 0; }
+
+        .quote-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 2rem; height: 100%; }
+        .quote-card .q-mark { font-family: 'JetBrains Mono', monospace; font-size: 2.2rem; color: var(--pink); line-height: 1; }
+        .quote-card p { color: var(--muted); margin: .8rem 0 1.2rem; }
+        .quote-card .who { color: var(--text); font-weight: 600; font-family: 'JetBrains Mono', monospace; font-size: .9rem; }
+
+        .cta-term { background: var(--panel); border: 1px solid var(--neon); border-radius: 16px; padding: 2.6rem; box-shadow: 0 0 60px rgba(0,255,163,.08) inset; }
+        .cta-term input { background: #0a0c0d; border: 1px solid var(--line); color: var(--text); border-radius: 4px; padding: .8rem 1.1rem; font-family: 'JetBrains Mono', monospace; }
+        .cta-term input::placeholder { color: var(--muted); }
+
+        footer { border-top: 1px solid var(--line); padding: 70px 0 30px; background: #030405; }
+        footer h3, footer h5 { color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 1rem; }
+        footer p, footer a { color: var(--muted); font-size: .9rem; }
+        footer a:hover { color: var(--neon); }
+        footer ul { list-style: none; padding: 0; }
+        footer ul li { margin-bottom: .6rem; }
+        .footer-social a { width: 36px; height: 36px; border-radius: 4px; border: 1px solid var(--line); display: inline-flex; align-items: center; justify-content: center; margin-right: .5rem; color: var(--muted); }
+        .footer-social a:hover { border-color: var(--neon); color: var(--neon); }
+        .copyright-bar { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 40px; font-size: .82rem; font-family: 'JetBrains Mono', monospace; }
+    </style>
+</head>
+
+<body>
+    <div class="noise-grid"></div>
+    <div class="scanlines"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index3.html">mobiads<span class="caret">_</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav3">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="nav3">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+                    <li class="nav-item"><a href="index.html" class="nav-link active">Home</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="advertiser.html" class="nav-link">Advertisers</a></li>
+                    <li class="nav-item"><a href="publisher.html" class="nav-link">Publishers</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">IT Services</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="web.html">Website Development</a></li>
+                            <li><a class="dropdown-item" href="software.html">Software Development</a></li>
+                            <li><a class="dropdown-item" href="digiral.html">Digital Marketing</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0"><a href="contact.html" class="btn-neon btn">./sign-up</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6" data-aos="fade-up">
+                    <div class="term-tag">root@mobiads<span class="blink">:~$</span> status --network</div>
+                    <h1>Advertisers run on a<br><span class="neon-txt">fraud-proof</span> network.</h1>
+                    <p class="lead-t">Mobiads is a global CPA international based network that is committed to the success of her partners which can be achieved with the help of our dedicated fraud monitoring team through the use of integrated fraud detector software on our platform.</p>
+                    <div class="d-flex gap-3 flex-wrap mt-4">
+                        <a href="contact.html" class="btn-neon btn">Sign-Up Now</a>
+                        <a href="#whatwedo" class="btn-ghost-neon btn">cat ./features</a>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="term-window">
+                        <div class="term-bar"><span class="r"></span><span class="y"></span><span class="g"></span><span class="ms-2 cm" style="font-family:'JetBrains Mono',monospace;font-size:.78rem;">mobiads.sh</span></div>
+                        <div class="term-body">
+                            <div><span class="pr">$</span> mobiads check --fraud-shield</div>
+                            <div class="cm">scanning inbound traffic sources...</div>
+                            <div><span class="ok">[ok]</span> fraud score: 0.3%</div>
+                            <div><span class="ok">[ok]</span> active GEOs: 40+</div>
+                            <div><span class="ok">[ok]</span> advertiser brands: 250+</div>
+                            <div class="mt-2"><span class="pr">$</span> mobiads payouts --list</div>
+                            <div class="cm">CPA · CPC · CPI · CPS · CPL · CPM</div>
+                            <div class="mt-2"><span class="pr">$</span> <span class="blink">_</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What We Do -->
+    <section id="whatwedo">
+        <div class="container">
+            <div class="row justify-content-center text-center mb-5" data-aos="fade-up">
+                <div class="col-lg-8">
+                    <span class="tag-line">// what we do</span>
+                    <h2 class="sec-h">Core modules of the network</h2>
+                    <p class="sec-d mx-auto">We are an international networking company that help our advertisers to maximize their customer acquisitions by connecting to our direct publishers or affiliate partners with the best high quality traffic to their online advertising campaigns thereby making both our advertisers and publishers reach their revenue targets through our platform.</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="0">
+                    <div class="bento"><span class="idx">01</span>
+                        <div class="bento-icon"><i class="bi bi-diagram-3"></i></div>
+                        <h3>Exclusive Campaigns</h3>
+                        <p>We work with direct advertisers and top publishers which enable our publishers to have a highly competitive payout on most of our outstanding offers.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="bento"><span class="idx">02</span>
+                        <div class="bento-icon"><i class="bi bi-activity"></i></div>
+                        <h3>Tracking platform</h3>
+                        <p>User friendly platform and effective tracking system support that enable publishers to monitor their conversions with real time statistics with accurate reports.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bento"><span class="idx">03</span>
+                        <div class="bento-icon"><i class="bi bi-shield-lock"></i></div>
+                        <h3>High quality traffic</h3>
+                        <p>Over time, our advertisers has been able to attest to our high quality traffic provided to their various campaigns enabling them to trust us with more offers.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="bento"><span class="idx">04</span>
+                        <div class="bento-icon"><i class="bi bi-headset"></i></div>
+                        <h3>24/7 Friendly support</h3>
+                        <p>With our expertised and highly professional team, we are always available to provide a clear and insightful assistance to resolve all your concerns promptly.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publisher -->
+    <section>
+        <div class="container">
+            <div class="pub-panel row align-items-center" data-aos="fade-up">
+                <div class="col-lg-6">
+                    <span class="tag-line">// for publishers</span>
+                    <h2 class="sec-h">Are you a Publisher?</h2>
+                    <p>The good news is that here at Mobiads, we have experts who are skilled in helping Publishers to achieve their best performance marketing results through promotion of desktop and mobile campaigns.</p>
+                    <p>We give you control by ensuring you only pay for the action that you have defined. Mobiads is growing performance marketing network specialized in User Acquisition and Lead generation.</p>
+                    <a href="contact.html" class="btn-neon btn mt-2">Sign-Up Now</a>
+                </div>
+                <div class="col-lg-6 mt-4 mt-lg-0">
+                    <div class="log-row"><span>campaign.name</span><span class="ok-tag">fitness_app_install</span></div>
+                    <div class="log-row"><span>conversions.today</span><span>12,842</span></div>
+                    <div class="log-row"><span>fraud.score</span><span class="ok-tag">0.3%</span></div>
+                    <div class="log-row"><span>payout.model</span><span>CPI</span></div>
+                    <div class="log-row"><span>payout.next</span><span>2 days</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Other Services -->
+    <section>
+        <div class="container">
+            <div class="row justify-content-center text-center mb-5" data-aos="fade-up">
+                <div class="col-lg-8">
+                    <span class="tag-line">// beyond cpa</span>
+                    <h2 class="sec-h">Other Services</h2>
+                    <p class="sec-d mx-auto">Mobiads also offer other related services in IT world which gives us more edge compare to other networking company.</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="0">
+                    <div class="bento">
+                        <div class="bento-icon"><i class="bi bi-code-slash"></i></div>
+                        <h3>Web Development</h3>
+                        <p>Providing varieties of website development from creating mobile web/app development solutions and responsive website designs, to building custom e-commerce and intranet experiences using the latest and proven web technologies.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="bento">
+                        <div class="bento-icon"><i class="bi bi-phone"></i></div>
+                        <h3>Mobile Development</h3>
+                        <p>With Our expertise, We help to build brand awareness by developing a mobile apps to help mobile users to solve their daily needs because is a software application designed to run on a mobile device such as a phone, tablet, or watch.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bento">
+                        <div class="bento-icon"><i class="bi bi-palette"></i></div>
+                        <h3>Graphic & UI/UX Design</h3>
+                        <p>We can help you with ui/ux designs for your website that will allow your clients to have a good interactive users experience. We also provide various type of graphic designs such as logo and branding, postcard design, e-fliers poster design, and more.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section>
+        <div class="container">
+            <div class="row justify-content-center text-center mb-5" data-aos="fade-up">
+                <div class="col-lg-8">
+                    <span class="tag-line">// why choose us</span>
+                    <h2 class="sec-h">A network built on performance</h2>
+                    <p class="sec-d mx-auto">Mobiads is one of the best performance marketing network with premium quality inventories. We have media buying team with different types of traffic with content sites, display/banners, facebook traffic, google traffic, mobile traffic, coupon, cashback, native ads, social media, email advertising, etc.</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="timeline-item" data-aos="fade-up">
+                        <div class="timeline-dot"><i class="bi bi-folder2-open"></i></div>
+                        <div><h3>LEAD GENERATION</h3><p>Our goal is to be a stable provider, with high-quality results for companies that need large volumes, whether for telemarketing or email marketing.</p></div>
+                    </div>
+                    <div class="timeline-item" data-aos="fade-up">
+                        <div class="timeline-dot"><i class="bi bi-journal-text"></i></div>
+                        <div><h3>DATA MANAGEMENT</h3><p>We have already collaborated with the Top Gaming, Finance, Content and E-Commerce companies in the world.</p></div>
+                    </div>
+                    <div class="timeline-item" data-aos="fade-up">
+                        <div class="timeline-dot"><i class="bi bi-award"></i></div>
+                        <div><h3>PERFORMANCE MARKETING</h3><p>Advertisers pay only for the actions they require, and publishers are rewarded for good quality traffic and hard work with favorable budgets and rates.</p></div>
+                    </div>
+                    <div class="timeline-item" data-aos="fade-up">
+                        <div class="timeline-dot"><i class="bi bi-bullseye"></i></div>
+                        <div><h3>MODEL AND PAYMENT</h3><p>We operate on various models like CPA, CPC, CPI, CPS, CPL & CPM and we make our payments to be flexible and timely to all our partners.</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section>
+        <div class="container">
+            <div class="row justify-content-center text-center mb-5" data-aos="fade-up">
+                <div class="col-lg-8">
+                    <span class="tag-line">// testimonials</span>
+                    <h2 class="sec-h">What Our Clients Says</h2>
+                    <p class="sec-d mx-auto">We have worked hard to develop a solution that will combine the transparency. You can read through what our clients says about us.</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="0">
+                    <div class="quote-card">
+                        <div class="q-mark">&#8220;</div>
+                        <p>Mobiads has an awesome team with an excellent response time & good quality media traffic which delivers our campaigns maximum returns.</p>
+                        <div class="who">Isabela Cabeca</div>
+                    </div>
+                </div>
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="quote-card">
+                        <div class="q-mark">&#8220;</div>
+                        <p>Go getter team which delivers outstanding performance to our CPA campaigns with great quality traffic with fraudscan.</p>
+                        <div class="who">Alex Deng</div>
+                    </div>
+                </div>
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="quote-card">
+                        <div class="q-mark">&#8220;</div>
+                        <p>Timely payments & great team to work with who delivers consistently.</p>
+                        <div class="who">Eslam Altour</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section>
+        <div class="container">
+            <div class="cta-term row align-items-center" data-aos="zoom-in">
+                <div class="col-lg-6">
+                    <span class="tag-line">// stay in the loop</span>
+                    <h2 class="sec-h">Join Our Newsletter</h2>
+                    <p class="sec-d mb-0">You can subscribe to our Newsletter to get more updates from us.</p>
+                </div>
+                <div class="col-lg-6 mt-4 mt-lg-0">
+                    <form class="d-flex gap-2 flex-wrap">
+                        <input type="email" class="form-control flex-grow-1" placeholder="your@email.com" name="EMAIL" required autocomplete="off">
+                        <button type="submit" class="btn-neon btn">Subscribe Now</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <h3 class="mb-3">mobiads</h3>
+                    <p>Mobiads is an international best performance based network that focuses on Lead generation, Coupons, Finance, Online-game, Insurance, Loyalty, Incentive, Sweepstakes & many other campaigns.</p>
+                    <div class="footer-social mt-3">
+                        <a href="https://www.facebook.com/Mobiads-103404509187612"><i class="bi bi-facebook"></i></a>
+                        <a href="https://twitter.com/mobiadsme"><i class="bi bi-twitter-x"></i></a>
+                        <a href="https://www.linkedin.com/company/83562075"><i class="bi bi-linkedin"></i></a>
+                        <a href="https://www.instagram.com/mobiadsme/"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-3">company</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About us</a></li>
+                        <li><a href="advertiser.html">Become an Advertiser</a></li>
+                        <li><a href="publisher.html">Become a Publisher</a></li>
+                        <li><a href="mailto:support@mobiads.me">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-3">featured_service</h5>
+                    <ul>
+                        <li><a href="web.html">Web Development</a></li>
+                        <li><a href="mobile.html">Mobile Development</a></li>
+                        <li><a href="ui.html">UI/UX Design</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-3">contact_info</h5>
+                    <ul>
+                        <li><a href="mailto:support@mobiads.me">Email : support@mobiads.me</a></li>
+                        <li><a href="tel:+917948989966">Phone : +917948989966</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright-bar d-flex flex-wrap justify-content-between gap-2">
+                <p class="mb-0">© 2022 mobiads. all rights reserved.</p>
+                <div class="d-flex gap-3">
+                    <a href="t&amp;c.html">terms</a>
+                    <a href="privacy.html">privacy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init({ duration: 650, once: true, offset: 40 });</script>
+</body>
+
+</html>

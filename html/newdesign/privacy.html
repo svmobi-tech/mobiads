@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy &amp; Policy | Mobiads</title>
+    <meta name="theme-color" content="#fdf8f3" />
+    <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+
+    <style>
+        :root { --ink:#16182b; --muted:#666c84; --bg:#fdf8f3; --panel:#fff; --orange:#ff6a3d; --violet:#7b5cff; --mint:#19c37d; --border:#ece5da; }
+        body { background:var(--bg); color:var(--ink); font-family:'Poppins',sans-serif; overflow-x:hidden; }
+        h1,h2,h3,.display-font { font-family:'Sora',sans-serif; }
+        a { text-decoration:none; }
+        .blob { position:absolute; border-radius:50%; filter:blur(70px); opacity:.5; z-index:-1; }
+        .navbar { background:rgba(253,248,243,.85); backdrop-filter:blur(10px); padding:1rem 0; }
+        .navbar.scrolled { box-shadow:0 4px 24px rgba(22,24,43,.06); }
+        .navbar-brand { font-family:'Sora',sans-serif; font-weight:800; font-size:1.5rem; color:var(--ink) !important; }
+        .navbar-brand span { color:var(--orange); }
+        .nav-link { color:var(--ink) !important; font-weight:500; padding:.5rem 1rem !important; }
+        .nav-link:hover, .nav-link.active { color:var(--orange) !important; }
+        .dropdown-menu { border:1px solid var(--border); border-radius:14px; box-shadow:0 16px 40px rgba(22,24,43,.08); }
+        .btn-cta { background:var(--ink); color:#fff; border-radius:50px; padding:.65rem 1.5rem; font-weight:600; border:none; transition:all .25s; }
+        .btn-cta:hover { background:var(--orange); color:#fff; transform:translateY(-2px); }
+        section { padding:95px 0; position:relative; }
+        .eyebrow { color:var(--orange); font-weight:700; letter-spacing:2px; font-size:.8rem; text-transform:uppercase; }
+        .sec-desc { color:var(--muted); max-width:760px; }
+        footer { background:var(--ink); color:#c7cad9; padding:70px 0 30px; }
+        footer h3, footer h5 { color:#fff; }
+        footer a { color:#c7cad9; } footer a:hover { color:#fff; }
+        footer ul { list-style:none; padding:0; } footer ul li { margin-bottom:.6rem; }
+        .footer-social a { width:38px; height:38px; border-radius:50%; border:1px solid rgba(255,255,255,.15); display:inline-flex; align-items:center; justify-content:center; margin-right:.5rem; }
+        .footer-social a:hover { background:var(--orange); border-color:transparent; }
+        .copyright-bar { border-top:1px solid rgba(255,255,255,.12); padding-top:24px; margin-top:40px; font-size:.85rem; }
+        .newsletter-wrap { background:linear-gradient(135deg,#ff6a3d,#7b5cff); border-radius:32px; padding:3rem; color:#fff; }
+        .newsletter-wrap input { border-radius:50px; border:none; padding:.8rem 1.2rem; }
+        .newsletter-wrap button { background:#fff; color:var(--ink); border-radius:50px; padding:.8rem 1.6rem; font-weight:700; border:none; }
+
+        .page-banner { padding:160px 0 70px; position:relative; }
+        .page-banner .crumbs { color:var(--muted); font-size:.9rem; }
+        .page-banner .crumbs a { color:var(--violet); font-weight:600; }
+        .page-banner h1 { font-weight:800; font-size:clamp(2.2rem,4vw,3.2rem); margin:.5rem 0 0; }
+
+        .intro-card { background:var(--panel); border:1px solid var(--border); border-radius:24px; padding:2.4rem; margin-bottom:1.5rem; color:var(--muted); }
+
+        .accordion-item { border:1px solid var(--border) !important; border-radius:16px !important; margin-bottom:.8rem; overflow:hidden; }
+        .accordion-button { font-weight:700; background:var(--panel); font-family:'Sora',sans-serif; }
+        .accordion-button:not(.collapsed) { background:var(--ink); color:#fff; }
+        .accordion-button:focus { box-shadow:none; }
+        .accordion-body { color:var(--muted); }
+        .accordion-body p { margin-bottom:.9rem; }
+        .accordion-body ul { padding-left:1.1rem; }
+        .accordion-body li { margin-bottom:.45rem; }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Mobi<span>ads</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav2">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="nav2">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="advertiser.html" class="nav-link">Advertisers</a></li>
+                    <li class="nav-item"><a href="publisher.html" class="nav-link">Publishers</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">IT Services</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="web.html">Website Development</a></li>
+                            <li><a class="dropdown-item" href="software.html">Software Development</a></li>
+                            <li><a class="dropdown-item" href="digiral.html">Digital Marketing</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0"><a href="contact.html" class="btn-cta btn">Sign-Up Now</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-banner">
+        <div class="blob" style="width:360px;height:360px;background:#c7b9ff;top:-100px;right:-120px;"></div>
+        <div class="container text-center" data-aos="fade-up">
+            <span class="eyebrow">Mobiads</span>
+            <h1>Privacy &amp; Policy</h1>
+            <div class="crumbs mt-2"><a href="index.html">Home</a> / Privacy</div>
+        </div>
+    </section>
+
+    <section class="pt-0">
+        <div class="container">
+            <div class="intro-card" data-aos="fade-up">
+                <p class="eyebrow mb-2" style="color:var(--violet);">Privacy Notice</p>
+                <p><em>Updated and effective as of May 25, 2022</em></p>
+                <p>At Mobiads we understand the value of privacy and are committed to ensuring that all personal data we process is done so in accordance with applicable law and best practices, thus protecting the rights and freedoms of individuals. We place privacy at the core of our business and understand that good relationships are based on trust.</p>
+                <p class="mb-0">This Privacy Notice serves to explain to you how we process your personal data and disclose important information as required by the General Data Protection Regulation (&ldquo;GDPR&rdquo;) (EU 2016/679), including your rights towards your personal data. This Privacy Notice applies to the use of our websites and online platforms, the use of our services, and to our sales, marketing and customer contract fulfilment activities. It also applies to individuals who apply for a job with the Company.</p>
+            </div>
+
+            <div class="accordion" id="privacyAccordion" data-aos="fade-up">
+                <div class="accordion-item">
+                    <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#p1">When do we collect personal data?</button></h2>
+                    <div id="p1" class="accordion-collapse collapse show" data-bs-parent="#privacyAccordion">
+                        <div class="accordion-body">
+                            <p>We may collect personal data about you in the following cases:</p>
+                            <ul>
+                                <li>When you use our websites and online platforms, as well as our services</li>
+                                <li>When you interact with us in person, through correspondence, by phone, in social media, or through our websites and online platforms</li>
+                                <li>We may also collect certain personal data if we consider that this is in our legitimate interest or that of a third party, but only if this legitimate interest is not overridden by your interests or fundamental rights and freedoms. Before any data is collected we conduct an assessment to ensure this balance is appropriate.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#p2">Why do we collect and use personal data?</button></h2>
+                    <div id="p2" class="accordion-collapse collapse" data-bs-parent="#privacyAccordion">
+                        <div class="accordion-body">
+                            <p class="mb-0">We collect and use personal data mainly to run our websites and online platforms appropriately, provide our services, perform sales and direct marketing activities, target advertising on our websites and platforms and elsewhere online, and process job applications with the Mobiads.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#p3">How do we use personal data?</button></h2>
+                    <div id="p3" class="accordion-collapse collapse" data-bs-parent="#privacyAccordion">
+                        <div class="accordion-body">
+                            <p>We may use personal data for the following purposes:</p>
+                            <ul>
+                                <li>Provide, maintain, and improve our websites and online platforms.</li>
+                                <li>Provide our services, including related technical support and access to our online platforms.</li>
+                                <li>Prevent fraud, abuse, and other illegal activities; protect our rights and safety and those of others; enforce compliance with our policies; and comply with applicable law and requests of competent authorities.</li>
+                                <li>Send you direct marketing about our products and services, events, activities, and other promotions that we think may interest you</li>
+                                <li>Perform direct sales activities.</li>
+                                <li>Target content and advertisements we and third parties display to you, both on our websites and online platforms and elsewhere online.</li>
+                                <li>Perform contractual obligations, such as making payments. The contract may be with Mobiads directly or with a subsidiary of Mobiads.</li>
+                                <li>Communicate with you, by replying to your requests</li>
+                                <li>Notify you about any technical issues, updates and security alerts related to our services</li>
+                                <li>Obtain aggregated insights about our websites and online platforms, such as by generating statistics about our user traffic and calculating advertisements served or clicked on.</li>
+                                <li>Process job applications.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#p4">Which types of personal data we collect?</button></h2>
+                    <div id="p4" class="accordion-collapse collapse" data-bs-parent="#privacyAccordion">
+                        <div class="accordion-body">
+                            <p>We collect the following types of personal data:</p>
+                            <ul>
+                                <li>When you use our websites and online platforms, we collect IP address, device identifier, browser type, access time, and actions taken on the websites and online platforms.</li>
+                                <li>When you use our services and register on our websites and online platforms, we collect name, phone number, email address, password, and other information you decide to provide to us, such as a photo.</li>
+                                <li>We may collect additional information you provide to us, for example when you send us a job application or otherwise communicate with us.</li>
+                            </ul>
+                            <p class="mb-0">Mobiads does not collect or processes any special categories of personal data. Our websites and online platforms, as well as our services, are not targeted to and should not be used by children under the age of 16. We do not knowingly collect personal data of children.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#p5">What are our legal bases for processing personal data?</button></h2>
+                    <div id="p5" class="accordion-collapse collapse" data-bs-parent="#privacyAccordion">
+                        <div class="accordion-body">
+                            <p>We rely on the following legal bases:</p>
+                            <ul>
+                                <li>Performance of a contract, for providing our services and any related technical support, and fulfilling our contractual obligations, such as making payments.</li>
+                                <li>Compliance with a legal obligation, where required by applicable law or by competent authorities.</li>
+                                <li>Your consent, which you can withdraw at any time, for targeted advertising, using tracking technologies, and other purposes disclosed at the time the data was collected.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#p6">For how long do we keep personal data?</button></h2>
+                    <div id="p6" class="accordion-collapse collapse" data-bs-parent="#privacyAccordion">
+                        <div class="accordion-body">
+                            <p>We keep personal data for as long as it is necessary to fulfill the purpose for which the personal data was collected, for example during the period which you are registered in our websites or online platforms, to attend to any legal claims, for example if we believe that you have violated our rights, or for as long as required by applicable law.</p>
+                            <p class="mb-0">When the personal data that we have collected is no longer required, we will delete it in a secure manner. We may further process data for statistical purposes, but in such cases, data will be anonymized.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#p7">What are your rights in relation to your personal data?</button></h2>
+                    <div id="p7" class="accordion-collapse collapse" data-bs-parent="#privacyAccordion">
+                        <div class="accordion-body">
+                            <p>You have the following rights with respect to your personal data held by Mobiads:</p>
+                            <ul>
+                                <li>Right to request a copy of your personal data;</li>
+                                <li>Right to request that Mobiads corrects your personal data if inaccurate or out of date. If you have a registered account on our websites or online platforms, you can update your personal data directly on your preferences section.</li>
+                                <li>Right to request the erasure of your personal data when no longer necessary for the purposes for which they are processed.</li>
+                                <li>Right to withdraw your consent given to us for a certain purpose, for example for targeted advertising</li>
+                                <li>Right to request a restriction on further processing, in case there is a dispute regarding the processing.</li>
+                                <li>Right to object to the processing, in case such processing is based on legitimate interests, for example for direct marketing and sales activities. You can opt-out of receiving direct marketing and sales communication from us here.</li>
+                                <li>Any question or request related to your rights should be sent to <a href="mailto:support@mobiads.me">support@mobiads.me</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#p8">Do we use cookies and similar technologies?</button></h2>
+                    <div id="p8" class="accordion-collapse collapse" data-bs-parent="#privacyAccordion">
+                        <div class="accordion-body">
+                            <p>We use cookies and similar technologies, for example web beacons, pixels, ad tags and device identifiers, to collect information as you navigate on our websites and online platforms. These include standard information such as browser type, IP address, and the actions you take on our websites and online platforms, such as the pages viewed and the links clicked.</p>
+                            <p>This information is used to make our websites and online platforms work more efficiently, to provide us with business and marketing information, and to gather such personal data for the purposes of understanding how visitors use our websites and online platforms. Cookies and similar technologies help us tailor our websites and platforms to you, as well as to detect and prevent security threats and abuse. If used alone, these technologies do not personally identify you.</p>
+                            <p class="mb-0">To find out more about cookies, including how to see what cookies have been set and how to manage and delete them, visit wikipedia.org, allaboutcookies.org, or aboutcookies.org.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#p9">Do we share personal data with other parties?</button></h2>
+                    <div id="p9" class="accordion-collapse collapse" data-bs-parent="#privacyAccordion">
+                        <div class="accordion-body">
+                            <p>We may share personal data with the following parties</p>
+                            <p>Service providers and other partners which help us to provide our services. For example, we may share certain personal data with a bank to make a payment or store certain personal data in a cloud platform. Partners we work with to serve targeted advertising and other marketing content, provided that you have given us your consent, which you can withdraw at any moment.</p>
+                            <p>We will ensure that these third parties are bound by this Privacy Notice and all applicable data protection laws, if necessary by executing data processing agreements.</p>
+                            <p class="mb-0">We may be required to disclose certain personal data by law, to comply with a court order, or to protect our rights. In any case, we will do what we can to ensure that your rights remain protected.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#p10">Changes to this Privacy Notice</button></h2>
+                    <div id="p10" class="accordion-collapse collapse" data-bs-parent="#privacyAccordion">
+                        <div class="accordion-body">
+                            <p class="mb-0">We may amend this Privacy Notice from time to time. The applicable version will always be found on our websites and online platforms. We encourage you to check this Privacy Notice occasionally to ensure that you agree to any eventual changes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="newsletter-wrap row align-items-center" data-aos="zoom-in">
+                <div class="col-lg-6">
+                    <h2 class="fw-bold">Join Our Newsletter</h2>
+                    <p class="mb-0">You can subscribe to our Newsletter to get more updates from us.</p>
+                </div>
+                <div class="col-lg-6 mt-4 mt-lg-0">
+                    <form class="d-flex gap-2 flex-wrap">
+                        <input type="email" class="form-control flex-grow-1" placeholder="Enter your email" name="EMAIL" required autocomplete="off">
+                        <button type="submit">Subscribe Now</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <h3 class="h5 mb-3">Mobiads</h3>
+                    <p>Mobiads is an international best performance based network that focuses on Lead generation, Coupons, Finance, Online-game, Insurance, Loyalty, Incentive, Sweepstakes & many other campaigns.</p>
+                    <div class="footer-social mt-3">
+                        <a href="https://www.facebook.com/Mobiads-103404509187612"><i class="bi bi-facebook"></i></a>
+                        <a href="https://twitter.com/mobiadsme"><i class="bi bi-twitter-x"></i></a>
+                        <a href="https://www.linkedin.com/company/83562075"><i class="bi bi-linkedin"></i></a>
+                        <a href="https://www.instagram.com/mobiadsme/"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-3">Company</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About us</a></li>
+                        <li><a href="advertiser.html">Become an Advertiser</a></li>
+                        <li><a href="publisher.html">Become a Publisher</a></li>
+                        <li><a href="mailto:support@mobiads.me">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-3">Featured Service</h5>
+                    <ul>
+                        <li><a href="web.html">Web Development</a></li>
+                        <li><a href="mobile.html">Mobile Development</a></li>
+                        <li><a href="ui.html">UI/UX Design</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-3">Contact Info</h5>
+                    <ul>
+                        <li><a href="mailto:support@mobiads.me">Email : support@mobiads.me</a></li>
+                        <li><a href="tel:+917948989966">Phone : +917948989966</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright-bar d-flex flex-wrap justify-content-between gap-2">
+                <p class="mb-0">Copyright © 2022. All Rights Reserved by <a href="index.html">Mobiads</a></p>
+                <div class="d-flex gap-3">
+                    <a href="t&amp;c.html">Terms & Conditions</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 700, once: true, offset: 40 });
+        window.addEventListener('scroll', function () {
+            document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 10);
+        });
+    </script>
+</body>
+
+</html>
